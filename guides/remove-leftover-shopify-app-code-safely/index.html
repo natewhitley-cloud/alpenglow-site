@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to remove leftover Shopify app code safely: preview a theme copy first (2026) · Alpenglow Software</title>
+  <meta name="description" content="Remove leftover app code from your Shopify theme without risking your live store: duplicate the theme, edit the copy, preview every page type, publish, and keep the old theme as a fallback.">
+  <link rel="canonical" href="https://alpenglowsoftware.com/guides/remove-leftover-shopify-app-code-safely/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpenglow Software">
+  <meta property="og:title" content="How to remove leftover Shopify app code safely: preview a theme copy before you publish">
+  <meta property="og:description" content="Duplicate your theme, remove the code in the copy, preview it, publish it, and keep the old theme as a fallback. What can go wrong and how preview catches it.">
+  <meta property="og:url" content="https://alpenglowsoftware.com/guides/remove-leftover-shopify-app-code-safely/">
+  <meta property="og:image" content="https://alpenglowsoftware.com/assets/alpenglow-share.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to remove leftover Shopify app code safely: preview a theme copy before you publish",
+        "datePublished": "2026-11-11",
+        "dateModified": "2026-11-11",
+        "author": {
+          "@type": "Organization",
+          "name": "Alpenglow Software LLC",
+          "url": "https://alpenglowsoftware.com/"
+        },
+        "publisher": {
+          "@id": "https://alpenglowsoftware.com/#org"
+        },
+        "mainEntityOfPage": "https://alpenglowsoftware.com/guides/remove-leftover-shopify-app-code-safely/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does previewing a Shopify theme change my live store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Shoppers keep seeing your published theme while you preview a copy. Nothing changes for them until you publish the copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I go back to my old theme after I publish the copy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When you publish a theme, the theme that was live before moves to your list of unpublished (draft) themes with its changes kept. If something is wrong, publish the old theme again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many theme copies can I keep in Shopify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's Help Center says a store can have 20 themes. If you already have 20, you need to delete one before you can duplicate another. Deleting a theme is permanent, so download it first if you might need it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does GhostCode's Clean copy change my live theme?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Clean copy makes an unpublished copy of your published theme and removes the leftover code you select in that copy only. It never edits or publishes your live theme. You preview the copy and publish it yourself in Shopify admin."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root { color-scheme: light dark; --bg:#ffffff; --ink:#1a1a2e; --muted:#6b7280; --rule:#e5e7eb; --tint:#f3f9f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111318; --ink:#e8e9ee; --muted:#9aa0ab; --rule:#2a2e37; --tint:#171b1f; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:56px 16px; }
+    h1 { font-size:28px; line-height:1.25; margin:0 0 8px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:16px; margin:20px 0 4px; }
+    p { margin:8px 0; } .muted { color:var(--muted); } a { color:inherit; }
+    .answer { background:var(--tint); border:1px solid var(--rule); border-radius:8px; padding:12px 16px; margin:20px 0; }
+    .wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { font-size:13px; color:var(--muted); font-weight:600; }
+    code { font-size:14px; overflow-wrap:anywhere; }
+    ul, ol { padding-left:22px; margin:8px 0; } li { margin:4px 0; }
+    footer { max-width:760px; margin:0 auto; padding:24px 16px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<a class="ag-skip" href="#main">Skip to content</a>
+<header class="ag-header">
+  <div class="ag-header-inner">
+    <a class="ag-logo" href="/"><img src="/assets/icons/alpenglow.png" alt="" width="28" height="28"><span>Alpenglow Software</span></a>
+    <nav class="ag-nav" aria-label="Main">
+      <ul>
+        <li><a href="/shopify/">Shopify apps</a></li>
+        <li><a href="/monday/">monday.com apps</a></li>
+        <li><a href="/guides/" aria-current="true">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
+  <h1>How to remove leftover Shopify app code safely: preview a theme copy before you publish</h1>
+  <p class="muted">Updated November 11, 2026</p>
+
+  <div class="answer">
+    <p><strong>Short answer:</strong> never remove app code from your live theme. Duplicate the theme, remove the code in the copy, and preview the copy on your homepage, a product page, a collection page and the cart with the browser console open. When everything looks and works the same, publish the copy. Your old theme moves to your unpublished themes, so you can publish it again if something turns up later.</p>
+  </div>
+  <p class="muted">Want it done for you? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=remove-leftover-shopify-app-code-safely&amp;utm_content=top">GhostCode</a> finds leftover app code and can remove it in a copy of your theme. You preview it and publish it yourself. Your live theme is never changed. Free and paid plans available.</p>
+
+  <h2>Why work on a copy</h2>
+  <p>Edits in the code editor save straight to the theme you are editing. If that theme is live, a mistake shows up for shoppers the moment you save, and a theme file you delete can't be recovered. A copy gives you a place to make every change, check it, and throw it away if it goes wrong. Shoppers see none of it until you publish.</p>
+  <p>This guide covers the safe routine around the removal. For where leftover code hides and how to search for it, see <a href="/guides/remove-leftover-shopify-app-code/">how to find and remove leftover code from uninstalled Shopify apps</a>.</p>
+
+  <h2>Step by step</h2>
+  <ol>
+    <li><strong>Duplicate your live theme.</strong> In your Shopify admin, go to Online Store → Themes. Open the actions menu (…) on your current theme and choose Duplicate. The copy appears in your list of unpublished themes, named "Copy of" followed by your theme's name.</li>
+    <li><strong>Remove the code in the copy.</strong> Open the copy's actions menu (…) and choose Edit code. Search for each uninstalled app's name and web address. Remove the line that loads the app's code before you delete any of its files, and leave anything you aren't sure about.</li>
+    <li><strong>Preview the copy.</strong> Open the copy's actions menu (…) and choose Preview. You see your store with the copy's code, and shoppers still see the live theme.</li>
+    <li><strong>Check the pages.</strong> In the preview, open your homepage, a product page, a collection page and the cart. Add a product to the cart. Try search and the menu. Check on a phone-sized window too. Look for blank spaces, missing widgets you still use, and Liquid errors in the page. Open the browser console (F12 → Console) on each page and look for red errors.</li>
+    <li><strong>Publish the copy.</strong> When the preview looks and works like your live store, publish the copy from the theme list. It replaces your live theme for every shopper.</li>
+    <li><strong>Keep the old theme as a fallback.</strong> Your previous theme moves to your unpublished themes with its changes kept. Leave it there for a few weeks. If a problem turns up, publish it again.</li>
+  </ol>
+  <p>Keep the time between duplicating and publishing short. The copy is a snapshot. If you or an app change the live theme while you work on the copy, for example in the theme editor, those changes are not in the copy, and publishing the copy drops them. Make the copy just before you start, avoid editing the live theme in the meantime, and publish once your checks pass.</p>
+
+  <h2>What can go wrong, and how preview catches it</h2>
+  <h3>A script that another script depends on</h3>
+  <p>Some apps load a file with one tag, then run it with a second, inline script further down the page, for example a line that starts the app's widget with the app's own settings. Remove the first tag and keep the second, and the second script fails with an error such as <code>AppName is not defined</code>. The page usually still loads, so it's easy to miss by eye. The browser console shows it. Remove the app's inline script too, or put the first tag back.</p>
+  <h3>An app that is still installed</h3>
+  <p>Code that looks old can belong to an app you still use. Remove it and that app stops working on your storefront: reviews vanish, a badge disappears, a popup stops showing. Before you remove anything, check the app is gone from your installed apps in Settings → Apps, and check App embeds in the theme editor for an embed that is still switched on. In the preview, compare each page with your live store and look for anything missing.</p>
+  <h3>A snippet that is still loaded somewhere</h3>
+  <p>If you delete an app's snippet file while a <code>render</code> or <code>include</code> line elsewhere still points to it, the theme shows a Liquid error where the snippet used to appear. Preview shows that error on the page. Search the whole theme for the snippet's name and remove those lines before you delete the file, or leave the file in place.</p>
+  <h3>Pages you didn't open</h3>
+  <p>Preview only shows the pages you visit. Code that runs on one template, such as a blog post, a page with its own template or the customer account pages, can break without you seeing it on the homepage. If the code you removed was in one section or template, preview a page that uses it.</p>
+
+  <h2>The faster way: GhostCode's Clean copy</h2>
+  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=remove-leftover-shopify-app-code-safely&amp;utm_content=middle">GhostCode</a>, a Shopify app that finds leftover code from uninstalled apps in your theme and shows which app each piece came from. Its optional Clean copy feature follows the routine above for you:</p>
+  <ul>
+    <li>It makes an unpublished copy of your published theme and removes, in that copy only, the leftover code you select: app script tags, app stylesheet tags, connection hints (preconnect, dns-prefetch and preload links) to app domains, and render or include lines for app snippets.</li>
+    <li>It never edits or publishes your live theme. It doesn't delete theme files or edit theme settings or JSON files.</li>
+    <li>Findings for an app that still has a live app embed are blocked, and you confirm each app is uninstalled before its code is removed.</li>
+    <li>You preview the copy and publish it yourself in Shopify admin. The copy stays in your theme library until you delete it, and it counts toward Shopify's theme limit.</li>
+    <li>GhostCode only reads your theme by default. Clean copy asks for Shopify's permission to edit themes the first time you use it.</li>
+  </ul>
+  <p>The checks in this guide still apply to the copy it makes: preview it, open the console, and keep your old theme until you're sure. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available.</p>
+
+  <h2>Common questions</h2>
+  <h3>Does previewing a Shopify theme change my live store?</h3>
+  <p>No. Shoppers keep seeing your published theme while you preview a copy. Nothing changes for them until you publish the copy.</p>
+  <h3>Can I go back to my old theme after I publish the copy?</h3>
+  <p>Yes. When you publish a theme, the theme that was live before moves to your list of unpublished (draft) themes with its changes kept. If something is wrong, publish the old theme again.</p>
+  <h3>How many theme copies can I keep in Shopify?</h3>
+  <p>Shopify's Help Center says a store can have 20 themes. If you already have 20, you need to delete one before you can duplicate another. Deleting a theme is permanent, so download it first if you might need it.</p>
+  <h3>Does GhostCode's Clean copy change my live theme?</h3>
+  <p>No. Clean copy makes an unpublished copy of your published theme and removes the leftover code you select in that copy only. It never edits or publishes your live theme. You preview the copy and publish it yourself in Shopify admin.</p>
+
+  <div class="answer">
+    <p><strong>Find your theme's leftover app code:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=remove-leftover-shopify-app-code-safely&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never changes your live theme. Free and paid plans available.</p>
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/guides/remove-leftover-shopify-app-code/">How to find and remove leftover code from uninstalled Shopify apps</a></li>
+    <li><a href="/guides/does-uninstalling-shopify-app-remove-code/">Does uninstalling a Shopify app remove its code from your theme?</a></li>
+    <li><a href="/guides/shopify-script-tag-deprecation/">Shopify script tags stop working March 1, 2027: which apps on your store will break</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="muted">
+    <li><a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes">Shopify Help Center: Duplicating themes (copy name and the 20 theme limit)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/publishing-themes">Shopify Help Center: Publishing themes (the previous theme moves to draft themes)</a></li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Questions: <a href="mailto:support@alpenglowsoftware.com">support@alpenglowsoftware.com</a></p>
+</main>
+<footer>&copy; 2026 Alpenglow Software LLC · <a href="https://legal.alpenglowsoftware.com/">All legal documents</a> · <a href="/support/">Support</a></footer>
+</body>
+</html>

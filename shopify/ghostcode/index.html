@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GhostCode: Shopify theme audit for script tags and app code · Alpenglow Software</title>
-  <meta name="description" content="GhostCode audits your Shopify theme for leftover code from uninstalled apps, script tag apps, app speed cost and known malicious scripts. Read-only.">
+  <meta name="description" content="GhostCode audits your Shopify theme for leftover code from uninstalled apps, script tag apps, app speed cost and known malicious scripts. It can remove leftovers in a theme copy you publish.">
   <link rel="canonical" href="https://alpenglowsoftware.com/shopify/ghostcode/">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpenglow Software">
   <meta property="og:title" content="GhostCode: Shopify theme audit for leftover code, script tags and slow apps">
-  <meta property="og:description" content="GhostCode audits your Shopify theme for leftover code from uninstalled apps, script tag apps, app speed cost and known malicious scripts. Read-only.">
+  <meta property="og:description" content="GhostCode audits your Shopify theme for leftover code from uninstalled apps, script tag apps, app speed cost and known malicious scripts. It can remove leftovers in a theme copy you publish.">
   <meta property="og:url" content="https://alpenglowsoftware.com/shopify/ghostcode/">
   <meta property="og:image" content="https://alpenglowsoftware.com/assets/alpenglow-share.png">
   <meta name="twitter:card" content="summary">
@@ -36,7 +36,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://alpenglowsoftware.com/shopify/ghostcode/#app",
         "name": "GhostCode",
-        "description": "Audits a Shopify theme for leftover code from uninstalled apps, apps that still load through script tags, what each app it can identify costs in page speed, known malicious scripts and schema prices that disagree with live prices. It only reads the theme and never edits it or removes code.",
+        "description": "Audits a Shopify theme for leftover code from uninstalled apps, apps that still load through script tags, what each app it can identify costs in page speed, known malicious scripts and schema prices that disagree with live prices. Its optional Clean copy feature removes the leftover code the merchant selects in an unpublished copy of the theme, which the merchant previews and publishes. It never edits or publishes the live theme.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Shopify",
         "image": "https://alpenglowsoftware.com/assets/icons/ghostcode.png",
@@ -71,7 +71,7 @@
             "name": "How do I find leftover code from uninstalled Shopify apps?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GhostCode scans your theme files for scripts, styles, snippets and sections from apps that may no longer be installed. Each finding shows the app it matches, the file, the line and the code itself. It doesn't remove anything, so you or your developer take the code out."
+              "text": "GhostCode scans your theme files for scripts, styles, snippets and sections from apps that may no longer be installed. Each finding shows the app it matches, the file, the line and the code itself. You or your developer can take the code out, or you can use Clean copy to remove the leftovers you select in a copy of your theme, then preview it and publish it yourself."
             }
           },
           {
@@ -95,7 +95,7 @@
             "name": "Does GhostCode change my theme or remove code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It asks only for read access to your theme and never edits it or removes code. Every change stays in your hands."
+              "text": "GhostCode never changes your live theme. By default it only reads your theme. The optional Clean copy feature makes an unpublished copy of your published theme and removes the leftover code you select in that copy only. You preview the copy and publish it yourself in Shopify admin. Clean copy asks for Shopify's permission to edit themes (write_themes) the first time you use it."
             }
           },
           {
@@ -169,7 +169,7 @@
   <div class="ag-intro ag-app-intro">
     <p class="ag-app-name"><img src="/assets/icons/ghostcode.png" alt="" width="40" height="40">GhostCode</p>
     <h1>Audit your Shopify theme for leftover app code, script tags and slow apps</h1>
-    <div class="ag-answer"><p>GhostCode is a Shopify app that audits your theme, for merchants and the agencies who look after their stores. It finds leftover code from uninstalled apps, traced to the app it matches, and lists the apps that may stop working when Shopify ends script tags on March 1, 2027. It also shows what each app it can identify costs in page speed, flags scripts from known malicious domains and catches schema prices that disagree with your live prices. It only reads your theme and never edits it or removes code, so you or your developer decide what to change.</p></div>
+    <div class="ag-answer"><p>GhostCode is a Shopify app that audits your theme, for merchants and the agencies who look after their stores. It finds leftover code from uninstalled apps, traced to the app it matches, and lists the apps that may stop working when Shopify ends script tags on March 1, 2027. It also shows what each app it can identify costs in page speed, flags scripts from known malicious domains and catches schema prices that disagree with your live prices. With the optional Clean copy feature, it removes leftover code in a copy of your theme. You preview it and publish it yourself. Your live theme is never changed.</p></div>
     <div class="ag-cta">
       <a class="ag-btn" href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=page&amp;utm_campaign=ghostcode&amp;utm_content=top">Install from the Shopify App Store</a>
       <p class="ag-card-plan">Free and paid plans available.</p>
@@ -184,7 +184,8 @@
         <li><strong>Apps in security reports.</strong> Code in your theme from apps named in a public security incident report, with a link to the report.</li>
         <li><strong>Schema prices.</strong> Product prices in your structured data that disagree with the live price, which AI shopping tools could quote wrong. This check needs read access to products, which you can grant in the app.</li>
         <li><strong>Script tag apps.</strong> Apps on your store that still load through script tags, which Shopify stops running on March 1, 2027.</li>
-        <li><strong>Leftover code from uninstalled apps.</strong> Scripts, styles, snippets and sections from apps that may no longer be installed, each traced to the app it matches, with the file, line and code. GhostCode finds this code; it doesn't remove it.</li>
+        <li><strong>Leftover code from uninstalled apps.</strong> Scripts, styles, snippets and sections from apps that may no longer be installed, each traced to the app it matches, with the file, line and code.</li>
+        <li><strong>Clean copy (optional).</strong> Makes an unpublished copy of your published theme and removes, in that copy only, the leftover code you select: app script tags, app stylesheet tags, connection hints (preconnect, dns-prefetch and preload links) to app domains, and render or include lines for app snippets. It doesn't delete theme files or edit theme settings or JSON files. Findings for an app that still has a live app embed are blocked, and you confirm each app is uninstalled. You preview the copy and publish it yourself. The copy stays in your theme library until you delete it and counts toward Shopify's theme limit.</li>
         <li><strong>Broken links and old checkout code.</strong> Links to deleted products or pages, once you grant products or pages access, and leftover checkout.liquid code.</li>
     </ul>
   </section>
@@ -192,14 +193,14 @@
   <section class="ag-section" aria-labelledby="how-h">
     <div class="ag-section-head"><h2 id="how-h">How it works</h2></div>
     <ol class="ag-steps">
-        <li><h3>Install</h3><p>GhostCode asks only for read access to your theme. You can grant extra read-only access, such as products and pages, in the app to turn on more checks.</p></li>
+        <li><h3>Install</h3><p>GhostCode starts with read access to your theme. You can grant extra read-only access, such as products and pages, in the app to turn on more checks. Clean copy asks for permission to edit themes the first time you use it.</p></li>
         <li><h3>Scan</h3><p>It reads your theme files from its own servers and loads your public homepage once to see which scripts run there.</p></li>
-        <li><h3>Review and decide</h3><p>Findings are grouped by what they cost you, each traced to the app it matches. You or your developer make any change in the theme code editor.</p></li>
+        <li><h3>Review and decide</h3><p>Findings are grouped by what they cost you, each traced to the app it matches. You or your developer make changes in the theme code editor, or you use Clean copy to remove the leftovers you select in a copy of your theme and publish it when you are happy with the preview.</p></li>
     </ol>
   </section>
 
   <section class="ag-section" aria-labelledby="who-h">
-    <div class="ag-section-head"><h2 id="who-h">Who it's for</h2><p>Shopify merchants, and the agencies who look after their stores, whose themes have collected apps over the years and who want to know what slows the store, whether anything risky is loading, and what uninstalled apps left behind, without giving an app write access to the theme.</p></div>
+    <div class="ag-section-head"><h2 id="who-h">Who it's for</h2><p>Shopify merchants, and the agencies who look after their stores, whose themes have collected apps over the years and who want to know what slows the store, whether anything risky is loading, and what uninstalled apps left behind, and who want every change to the live theme to be their own decision.</p></div>
   </section>
 
   <section class="ag-section" aria-labelledby="faq-h">
@@ -215,7 +216,7 @@
       </div>
       <div>
         <h3>How do I find leftover code from uninstalled Shopify apps?</h3>
-        <p>GhostCode scans your theme files for scripts, styles, snippets and sections from apps that may no longer be installed. Each finding shows the app it matches, the file, the line and the code itself. It doesn't remove anything, so you or your developer take the code out.</p>
+        <p>GhostCode scans your theme files for scripts, styles, snippets and sections from apps that may no longer be installed. Each finding shows the app it matches, the file, the line and the code itself. You or your developer can take the code out, or you can use Clean copy to remove the leftovers you select in a copy of your theme, then preview it and publish it yourself.</p>
       </div>
       <div>
         <h3>Which apps are slowing down my Shopify store?</h3>
@@ -227,7 +228,7 @@
       </div>
       <div>
         <h3>Does GhostCode change my theme or remove code?</h3>
-        <p>No. It asks only for read access to your theme and never edits it or removes code. Every change stays in your hands.</p>
+        <p>GhostCode never changes your live theme. By default it only reads your theme. The optional Clean copy feature makes an unpublished copy of your published theme and removes the leftover code you select in that copy only. You preview the copy and publish it yourself in Shopify admin. Clean copy asks for Shopify's permission to edit themes (write_themes) the first time you use it.</p>
       </div>
       <div>
         <h3>Does GhostCode add scripts to my store?</h3>
@@ -245,6 +246,7 @@
     <ul class="ag-guide-list">
         <li><a href="/guides/shopify-script-tag-deprecation/">Shopify script tags stop working March 1, 2027: which apps on your store will break</a></li>
         <li><a href="/guides/remove-leftover-shopify-app-code/">How to remove leftover code from uninstalled Shopify apps</a></li>
+        <li><a href="/guides/remove-leftover-shopify-app-code-safely/">How to remove leftover Shopify app code safely: preview a theme copy before you publish</a></li>
         <li><a href="/guides/does-uninstalling-shopify-app-remove-code/">Does uninstalling a Shopify app remove its code from your theme?</a></li>
         <li><a href="/guides/shopify-app-compromised-checklist/">Third-party Shopify app compromised? What to check</a></li>
     </ul>

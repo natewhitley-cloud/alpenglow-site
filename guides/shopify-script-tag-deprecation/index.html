@@ -21,7 +21,7 @@
         "@type": "Article",
         "headline": "Shopify script tags stop working March 1, 2027: which apps on your store will break",
         "datePublished": "2026-10-26",
-        "dateModified": "2026-11-05",
+        "dateModified": "2026-11-11",
         "author": { "@type": "Organization", "name": "Alpenglow Software LLC", "url": "https://alpenglowsoftware.com/" },
         "publisher": { "@id": "https://alpenglowsoftware.com/#org" },
         "mainEntityOfPage": "https://alpenglowsoftware.com/guides/shopify-script-tag-deprecation/"
@@ -103,12 +103,12 @@
 <main id="main">
   <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
   <h1>Shopify script tags stop working March 1, 2027: which apps on your store will break</h1>
-  <p class="muted">Updated November 5, 2026</p>
+  <p class="muted">Updated November 11, 2026</p>
 
   <div class="answer">
     <p><strong>Short answer:</strong> on March 1, 2027 Shopify stops loading script tags on storefront pages. Script tags are an older way for apps to add JavaScript to your store without touching your theme. Whatever an app on your store still loads that way stops working on your storefront that day, unless its developer has moved it to an app embed or a web pixel. You can't see or remove script tags in your admin, so the fix is up to each app's developer. Your job is to find out which apps are affected and ask.</p>
   </div>
-  <p class="muted">Want the check done for you? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=top">GhostCode</a> flags the apps on your store that still load through script tags. It only reads your store. Free and paid plans available.</p>
+  <p class="muted">Want the check done for you? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=top">GhostCode</a> flags the apps on your store that still load through script tags. This check only reads your store. Free and paid plans available.</p>
 
   <h2>The dates</h2>
   <div class="wrap">
@@ -150,7 +150,7 @@
   <p>On March 1, 2027 the script stops loading, and whatever it did on your storefront goes away without an error: a review widget, a popup, a chat button, a tracking script. Don't count on your admin flagging it; the first sign may be a customer or a drop in a report. Leftover script tag records do nothing after that date, so there is nothing to clean up. The only work is moving the apps you still need.</p>
 
   <h2>Where GhostCode fits</h2>
-  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=middle">GhostCode</a>, a Shopify app that does this check for you. It reads the same script tag list from your public storefront, matches each address to the app it belongs to when it recognizes it (and otherwise shows where the script comes from), and flags apps that still load through a script tag and have no app embed switched on, since those are the ones most likely to stop working. It can't tell whether a developer's update is coming, so asking them is still your step. GhostCode only reads your store. It never edits your theme. It also finds code that uninstalled apps left in your theme files. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
+  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=middle">GhostCode</a>, a Shopify app that does this check for you. It reads the same script tag list from your public storefront, matches each address to the app it belongs to when it recognizes it (and otherwise shows where the script comes from), and flags apps that still load through a script tag and have no app embed switched on, since those are the ones most likely to stop working. It can't tell whether a developer's update is coming, so asking them is still your step. This check only reads your store, and GhostCode never changes your live theme. It also finds code that uninstalled apps left in your theme files. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
 
   <h2>Common questions</h2>
   <h3>Can I see or delete script tags in my Shopify admin?</h3>
@@ -167,7 +167,7 @@
   <p>No. Shopify Scripts were checkout customizations for discounts, shipping and payment methods, managed in the Script Editor app. Shopify stopped running them on June 30, 2026 and points merchants to Shopify Functions instead. Script tags are a different way for apps to load JavaScript on your storefront, and they stop loading on March 1, 2027.</p>
 
   <div class="answer">
-    <p><strong>See which apps are affected:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never edits your theme. Free and paid plans available.</p>
+    <p><strong>See which apps are affected:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=script-tag-deprecation&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never changes your live theme. Free and paid plans available.</p>
   </div>
 
   <h2>Related guides</h2>

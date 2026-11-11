@@ -21,7 +21,7 @@
         "@type": "Article",
         "headline": "How to remove leftover code from uninstalled Shopify apps",
         "datePublished": "2026-10-12",
-        "dateModified": "2026-10-12",
+        "dateModified": "2026-11-11",
         "author": {
           "@type": "Organization",
           "name": "Alpenglow Software LLC",
@@ -108,12 +108,12 @@
 <main id="main">
   <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
   <h1>How to find and remove leftover code from uninstalled Shopify apps</h1>
-  <p class="muted">Updated October 12, 2026</p>
+  <p class="muted">Updated November 11, 2026</p>
 
   <div class="answer">
     <p><strong>Short answer:</strong> uninstalling an app doesn't always remove its code. Modern apps add themselves through app blocks and app embeds, which stop loading when you uninstall. Older apps, and setup steps where you pasted code yourself, leave code in your theme files. To remove it: duplicate your theme, search the code for the app's name and its web address, remove each line that loads the app's code before you delete any of its files, preview the copy, then publish it.</p>
   </div>
-  <p class="muted">Prefer an automatic check? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=top">GhostCode</a> scans your theme for leftover app code and shows which app each piece came from. It only reads your theme. Free and paid plans available.</p>
+  <p class="muted">Prefer an automatic check? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=top">GhostCode</a> scans your theme for leftover app code and shows which app each piece came from. It can also remove the leftovers you pick in a copy of your theme, which you preview and publish yourself. Your live theme is never changed. Free and paid plans available.</p>
 
   <h2>Why some apps leave code behind</h2>
   <p>There are two ways an app can put code on your storefront, and they behave very differently when you uninstall:</p>
@@ -151,6 +151,9 @@
   </ol>
   <p>Not sure whether a line belongs to an app you still use? Leave it. Removing live app code breaks that app. And if the app's developer is still around, ask them: they know exactly what they added.</p>
 
+  <h2>Or let GhostCode do it in a copy</h2>
+  <p>GhostCode's optional Clean copy feature handles the copy, the search and the line removal for you. It makes an unpublished copy of your published theme and removes, in that copy only, the leftover lines you select: app script tags, app stylesheet tags, connection hints to app domains, and render or include lines for app snippets. It never edits or publishes your live theme. You still preview the copy and publish it yourself. Leftovers in Custom Liquid sections and unused snippet files stay for you to remove by hand. More on checking a copy before you publish: <a href="/guides/remove-leftover-shopify-app-code-safely/">how to remove leftover app code safely</a>.</p>
+
   <h2>How to tell if it's slowing your store</h2>
   <ul>
     <li><strong>Browser developer tools:</strong> open your store in Chrome, press F12, open the Network tab and reload. Requests to domains of apps you no longer use, especially ones that fail or take long, are leftovers costing you load time.</li>
@@ -168,7 +171,7 @@
   </ul>
 
   <h2>Where GhostCode fits</h2>
-  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=middle">GhostCode</a>, a Shopify app that does the search above for you. It scans your theme against signatures for 100+ apps, shows each leftover with the app it came from, the file, the line and the code, and groups findings by what they cost you: speed, what Google and AI tools see, and tracking that still runs. It also lists apps on your store that still depend on script tags before the 2027 deadline, and flags scripts from known malicious domains. GhostCode only reads your theme. It never edits it, so you stay in control of every change. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
+  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=middle">GhostCode</a>, a Shopify app that does the search above for you. It scans your theme against signatures for 100+ apps, shows each leftover with the app it came from, the file, the line and the code, and groups findings by what they cost you: speed, what Google and AI tools see, and tracking that still runs. It also lists apps on your store that still depend on script tags before the 2027 deadline, and flags scripts from known malicious domains. With the optional Clean copy feature, it removes the leftovers you select in a copy of your theme. You preview it and publish it yourself. Your live theme is never changed. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
 
   <h2>Common questions</h2>
   <h3>Does uninstalling a Shopify app remove its code from my theme?</h3>
@@ -183,7 +186,7 @@
   <p>Usually not. Script tags belong to the app that created them, and Shopify removes them when you uninstall that app. The leftovers you remove yourself are the code that was written into your theme files.</p>
 
   <div class="answer">
-    <p><strong>Check your theme in a few minutes:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never edits your theme. Free and paid plans available.</p>
+    <p><strong>Check your theme in a few minutes:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=leftover-app-code&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never changes your live theme. Free and paid plans available.</p>
   </div>
 
   <h2>Sources</h2>

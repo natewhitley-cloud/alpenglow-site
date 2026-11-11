@@ -21,7 +21,7 @@
         "@type": "Article",
         "headline": "Does uninstalling a Shopify app remove its code from your theme?",
         "datePublished": "2026-10-12",
-        "dateModified": "2026-10-12",
+        "dateModified": "2026-11-11",
         "author": { "@type": "Organization", "name": "Alpenglow Software LLC", "url": "https://alpenglowsoftware.com/" },
         "publisher": { "@id": "https://alpenglowsoftware.com/#org" },
         "mainEntityOfPage": "https://alpenglowsoftware.com/guides/does-uninstalling-shopify-app-remove-code/"
@@ -95,12 +95,12 @@
 <main id="main">
   <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
   <h1>Does uninstalling a Shopify app remove its code from your theme?</h1>
-  <p class="muted">Updated October 12, 2026</p>
+  <p class="muted">Updated November 11, 2026</p>
 
   <div class="answer">
     <p><strong>Short answer:</strong> not always. It depends on how the app put its code on your store. App blocks, app embeds and script tags stop loading when you uninstall. Code that an app wrote into your theme files, or that you pasted in while setting the app up, is not removed. It stays in your theme until you take it out. Shopify's own Help Center says the same: some apps add code to your theme that isn't automatically removed when you uninstall the app.</p>
   </div>
-  <p class="muted">Want the check done for you? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=top">GhostCode</a> scans your theme for code left by uninstalled apps. It only reads your theme. Free and paid plans available.</p>
+  <p class="muted">Want the check done for you? <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=top">GhostCode</a> scans your theme for code left by uninstalled apps, and can remove it in a copy of your theme that you preview and publish yourself. Your live theme is never changed. Free and paid plans available.</p>
 
   <h2>What is removed and what is left behind</h2>
   <div class="wrap">
@@ -133,7 +133,7 @@
     <li><strong>Watch what your storefront loads.</strong> Open your store in a desktop browser, open the developer tools (F12), choose the Network tab and reload. Requests to the web address of an app you no longer use mean something is still loading it.</li>
     <li><strong>Repeat for other themes you plan to use.</strong> Each theme has its own files, so a theme you are about to publish needs the same search.</li>
   </ol>
-  <p>Found something? Don't delete it straight from your live theme. Deleted theme files can't be recovered, and removing a snippet file while another file still loads it causes an error on your storefront. Our step by step guide covers the safe order: <a href="/guides/remove-leftover-shopify-app-code/">how to find and remove leftover code from uninstalled Shopify apps</a>.</p>
+  <p>Found something? Don't delete it straight from your live theme. Deleted theme files can't be recovered, and removing a snippet file while another file still loads it causes an error on your storefront. Our step by step guide covers the safe order: <a href="/guides/remove-leftover-shopify-app-code/">how to find and remove leftover code from uninstalled Shopify apps</a>. To make your changes on a copy and check it before it goes live, see <a href="/guides/remove-leftover-shopify-app-code-safely/">how to remove leftover app code safely</a>.</p>
 
   <h2>Before you uninstall the next app</h2>
   <ul>
@@ -144,7 +144,7 @@
   </ul>
 
   <h2>Where GhostCode fits</h2>
-  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=middle">GhostCode</a>, a Shopify app that does the theme code search for you. It scans your theme files against signatures for 100+ apps and shows each leftover with the app it came from, the file and the line. GhostCode only reads your theme. It never edits it, so every change stays in your hands. It does not look at custom pixels or at charges billed outside Shopify, so those two checks are still yours. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
+  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=middle">GhostCode</a>, a Shopify app that does the theme code search for you. It scans your theme files against signatures for 100+ apps and shows each leftover with the app it came from, the file and the line. With the optional Clean copy feature, it removes the leftovers you select in a copy of your theme. You preview it and publish it yourself. Your live theme is never changed. It does not look at custom pixels or at charges billed outside Shopify, so those two checks are still yours. Read <a href="/shopify/ghostcode/">how GhostCode works</a>. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=bottom">GhostCode listing on the Shopify App Store</a> for features and plans.</p>
 
   <h2>Common questions</h2>
   <h3>Are app blocks and app embeds removed when I uninstall a Shopify app?</h3>
@@ -159,13 +159,14 @@
   <p>No. Uninstalling an app ends its API access to your store. That is also why an app cannot clean up its own theme code after you uninstall it. Code left in your theme can still load files from the app developer's servers in your shoppers' browsers until you remove it.</p>
 
   <div class="answer">
-    <p><strong>Check your theme in a few minutes:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never edits your theme. Free and paid plans available.</p>
+    <p><strong>Check your theme in a few minutes:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=uninstall-removes-code&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It never changes your live theme. Free and paid plans available.</p>
   </div>
 
   <h2>Related guides</h2>
   <ul>
     <li><a href="/guides/shopify-script-tag-deprecation/">Shopify script tags stop working March 1, 2027: which apps on your store will break</a></li>
     <li><a href="/guides/remove-leftover-shopify-app-code/">How to find and remove leftover code from uninstalled Shopify apps</a></li>
+    <li><a href="/guides/remove-leftover-shopify-app-code-safely/">How to remove leftover Shopify app code safely: preview a theme copy before you publish</a></li>
     <li><a href="/guides/shopify-app-compromised-checklist/">Third-party Shopify app compromised? What to check</a></li>
   </ul>
 
