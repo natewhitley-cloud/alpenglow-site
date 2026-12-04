@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What bot traffic and fake signups cost your Shopify store in ads and email · Alpenglow Software</title>
+  <meta name="description" content="How bot clicks and fake signups cost a Shopify store money in Google Ads, Microsoft Ads and email, how to estimate it, and what you can do about each.">
+  <link rel="canonical" href="https://alpenglowsoftware.com/guides/shopify-bot-traffic-cost-ads-email/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpenglow Software">
+  <meta property="og:title" content="What bot traffic and fake signups cost your Shopify store in ads and email">
+  <meta property="og:description" content="How bot clicks and fake signups cost a Shopify store money in Google Ads, Microsoft Ads and email, how to estimate it, and what you can do about each.">
+  <meta property="og:url" content="https://alpenglowsoftware.com/guides/shopify-bot-traffic-cost-ads-email/">
+  <meta property="og:image" content="https://alpenglowsoftware.com/assets/alpenglow-share.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "What bot traffic and fake signups cost your Shopify store in ads and email",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "author": { "@type": "Organization", "name": "Alpenglow Software LLC", "url": "https://alpenglowsoftware.com/" },
+        "publisher": { "@id": "https://alpenglowsoftware.com/#org" },
+        "mainEntityOfPage": "https://alpenglowsoftware.com/guides/shopify-bot-traffic-cost-ads-email/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Google Ads charge me for bot clicks?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not for invalid traffic Google detects before billing. If Google finds invalid activity after you were charged, it can issue a credit in the next billing cycle, and you can ask Google to investigate clicks from the last 60 days. Bot clicks Google does not identify as invalid are charged like any other click." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many IP addresses can I exclude in Google Ads and Microsoft Ads?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Google Ads allows up to 500 IP addresses per campaign, and also has an account-level list. Microsoft Ads allows up to 100 IP addresses or ranges per campaign, IPv4 only." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do fake email signups cost me money?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Often, yes. Email platforms that bill by contacts, such as Klaviyo's active profiles, count bot signups until you suppress or delete them. Bot addresses also raise hard bounces and spam complaints and lower open rates, which can hurt delivery to your real subscribers." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop fake signups on my Shopify store?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Shopify turns hCaptcha on by default for customer account, contact and comment forms, so keep it on. Use double opt-in for email lists, review new signups for bursts and nonsense names, and suppress or delete the fake ones. Shopify lets you delete customer profiles in bulk, but deleting can't be undone." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I estimate what bot traffic costs my store?",
+            "acceptedAnswer": { "@type": "Answer", "text": "For ads, multiply your monthly ad spend by the share of your paid visits that are bots. For email, multiply the number of bot profiles on your list by what your email platform charges per contact. Both are estimates: ad platforms already filter some invalid clicks, and bot shares change from week to week." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root { color-scheme: light dark; --bg:#ffffff; --ink:#1a1a2e; --muted:#6b7280; --rule:#e5e7eb; --tint:#f3f9f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111318; --ink:#e8e9ee; --muted:#9aa0ab; --rule:#2a2e37; --tint:#171b1f; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:56px 16px; }
+    h1 { font-size:28px; line-height:1.25; margin:0 0 8px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:16px; margin:20px 0 4px; }
+    p { margin:8px 0; } .muted { color:var(--muted); } a { color:inherit; }
+    .answer { background:var(--tint); border:1px solid var(--rule); border-radius:8px; padding:12px 16px; margin:20px 0; }
+    .wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { font-size:13px; color:var(--muted); font-weight:600; }
+    code { font-size:14px; overflow-wrap:anywhere; }
+    ul, ol { padding-left:22px; margin:8px 0; } li { margin:4px 0; }
+    footer { max-width:760px; margin:0 auto; padding:24px 16px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<a class="ag-skip" href="#main">Skip to content</a>
+<header class="ag-header">
+  <div class="ag-header-inner">
+    <a class="ag-logo" href="/"><img src="/assets/icons/alpenglow.png" alt="" width="28" height="28"><span>Alpenglow Software</span></a>
+    <nav class="ag-nav" aria-label="Main">
+      <ul>
+        <li><a href="/shopify/">Shopify apps</a></li>
+        <li><a href="/monday/">monday.com apps</a></li>
+        <li><a href="/guides/" aria-current="true">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
+  <h1>What bot traffic and fake signups cost your Shopify store in ads and email</h1>
+  <p class="muted">Updated December 3, 2026</p>
+
+  <div class="answer">
+    <p><strong>Short answer:</strong> bots cost a Shopify store money in two main places. In paid ads, you pay for bot clicks the ad platform doesn't catch as invalid. In email, bot signups count toward your contact bill and drag down delivery to real subscribers. To estimate the ad cost, multiply your monthly ad spend by the share of your paid visits that are bots. To estimate the email cost, count the fake profiles on your list. Then cut both: exclude bot IP addresses in Google Ads and Microsoft Ads, keep Shopify's form protection on, use double opt-in, and suppress the fakes.</p>
+  </div>
+
+  <p>This guide is about the money. If you're trying to work out why your sessions spiked or your conversion rate dropped, start with <a href="/guides/shopify-bot-traffic/">Shopify bot traffic: why sessions spiked and conversion rate dropped</a>.</p>
+
+  <h2>Where bots cost you money</h2>
+  <div class="wrap">
+  <table>
+    <tr><th>Where</th><th>What it costs</th><th>What already protects you</th></tr>
+    <tr><td>Google Ads</td><td>Clicks from bots that Google doesn't classify as invalid are billed like real clicks</td><td>Google says you aren't charged for invalid traffic it detects before billing, and it credits some it finds later</td></tr>
+    <tr><td>Microsoft Ads and other ad platforms</td><td>The same: undetected bot clicks are paid clicks</td><td>Each platform's own invalid-click filtering</td></tr>
+    <tr><td>Email platform</td><td>Bot signups count as contacts you pay for, and they raise hard bounces and spam complaints</td><td>Shopify's hCaptcha on customer and contact forms, and double opt-in if you use it</td></tr>
+    <tr><td>Your customer list</td><td>Fake customer accounts clutter segments, exports and flows that send to "all customers"</td><td>hCaptcha on account forms; bulk delete in your admin</td></tr>
+    <tr><td>Your decisions</td><td>Bot sessions pull down conversion rate, which can make good campaigns look bad</td><td>Shopify filters the bot sessions it identifies out of session reports by default</td></tr>
+  </table>
+  </div>
+
+  <h2>Estimate your ad cost</h2>
+  <p>A simple estimate is enough to tell you whether this is worth an afternoon:</p>
+  <p><strong>Monthly ad spend × share of paid visits that are bots ≈ monthly ad spend going to bots</strong></p>
+  <ol>
+    <li><strong>Find your monthly ad spend</strong> in each ad platform.</li>
+    <li><strong>Find the bot share of your paid visits.</strong> Shopify's reports let you set the Human or bot session filter and add the Referrer name dimension, so you can compare bot sessions to all sessions from your ad platforms' referrers. If you can't separate paid traffic, use your overall bot share and treat the result as rougher.</li>
+    <li><strong>Multiply.</strong> For example, if you spend $3,000 a month and 8% of your paid visits are bots, roughly $240 a month is going to traffic that can't buy anything.</li>
+  </ol>
+  <p>Treat the number as an estimate, not a bill. Ad platforms already filter some invalid clicks before charging you, Shopify can't classify every bot, and the share moves from week to week. What it tells you is the size of the problem, and whether the steps below are worth doing.</p>
+
+  <h2>Cut the ad cost</h2>
+
+  <h3>Exclude bot IP addresses in Google Ads</h3>
+  <ul>
+    <li><strong>Limit:</strong> up to 500 IP addresses per campaign. Google also offers an account-level IP exclusion list, and if you set both, it combines them.</li>
+    <li><strong>Where:</strong> for one campaign, open the campaign's Settings, then Additional settings → IP exclusions. For the whole account, go to Admin → Account settings → IP exclusions.</li>
+    <li><strong>Campaign types:</strong> campaign-level exclusions aren't available for every campaign type (Performance Max, video and App campaigns among them). The account-level list covers more types, including Performance Max, Search, Shopping and Display.</li>
+  </ul>
+
+  <h3>Exclude bot IP addresses in Microsoft Ads</h3>
+  <ul>
+    <li><strong>Limit:</strong> up to 100 IP addresses or ranges per campaign, IPv4 only. You can use <code>*</code> in place of the last part of an address to cover a range.</li>
+    <li><strong>Where:</strong> select the campaign, choose Edit → Other changes → Campaign settings, then IP address exclusions, and enter one address per line.</li>
+  </ul>
+
+  <h3>Choose the right addresses</h3>
+  <p>The best candidates are addresses that clicked your ads, never bought, and behaved like bots: many visits in a short time, from a data center or cloud provider rather than a home or mobile network. Don't exclude whole countries or regions to get rid of data center traffic; real customers can show up from the same places. Our guide to <a href="/guides/shopify-bot-traffic-singapore-china/">traffic from Singapore, China, Ashburn and Council Bluffs</a> explains why those locations appear.</p>
+
+  <h3>Ask for a credit if you see a burst</h3>
+  <p>If you spot a burst of suspicious paid clicks, you can ask Google to investigate invalid activity from the last 60 days. Google issues credits automatically when its systems find invalid activity after billing, where it can.</p>
+
+  <h2>Estimate your email cost</h2>
+  <p>Bot signups usually arrive in bursts: dozens or hundreds of new subscribers in a short window, with nonsense names, odd email addresses, and no opens or clicks afterward. Some also start checkouts they never finish, which can trigger your abandoned checkout emails.</p>
+  <ol>
+    <li><strong>Count them.</strong> In your email platform, build a segment of profiles created in a recent burst that have never opened or clicked an email.</li>
+    <li><strong>Price them.</strong> Check how your platform bills. Klaviyo, for example, bills on active profiles: profiles that have an email address and can receive email. Profiles suppressed for email and deleted profiles don't count.</li>
+    <li><strong>Add the delivery cost.</strong> Klaviyo lists higher hard bounce rates, more spam complaints and lower open rates as effects of bot signups. Shopify gives the same warning for Shopify Messaging: bot subscribers increase bounces, spam complaints and costs. That damage lands on your real subscribers' inboxes, and it doesn't show up on your bill.</li>
+  </ol>
+
+  <h2>Cut the email cost</h2>
+  <ul>
+    <li><strong>Keep hCaptcha on.</strong> Shopify activates hCaptcha by default on all stores for customer account, contact and blog comment forms. Don't turn it off to make a form "easier".</li>
+    <li><strong>Use double opt-in</strong> for email signups, so a profile only becomes a subscriber after confirming from the inbox. It doesn't stop every bot, but it stops most fake addresses from receiving mail.</li>
+    <li><strong>Suppress or delete the fakes.</strong> Review the bot segment before acting on it. In Klaviyo, suppressing profiles for email stops them counting toward your bill; it does not stop SMS or push messages.</li>
+    <li><strong>Clean up fake customer accounts in Shopify.</strong> You can delete customer profiles in bulk from your admin. Deleting can't be undone, so filter carefully and export the list first.</li>
+  </ul>
+
+  <h2>Where ClearSignal fits</h2>
+  <p>We make <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-bot-traffic-cost-ads-email&amp;utm_content=middle">ClearSignal: Bot &amp; AI Traffic</a>, a Shopify app that measures bot and AI agent traffic on your store as a second opinion next to Shopify's own filtering. For the ad side of this guide:</p>
+  <ul>
+    <li><strong>It estimates the cost.</strong> It applies your store's overall bot share to the monthly ad spend and app costs you enter (the rougher version of the method above). It is an estimate, not an invoice.</li>
+    <li><strong>It builds the exclusion list.</strong> It ranks the bot IP addresses it has seen on your store, putting the ones that arrived from your ads first, and lets you download them as a list for Google Ads, one address per line, plus a CSV with each address's bot sessions, paid clicks and last-seen date. The list holds up to 500 addresses, Google's per-campaign limit. Microsoft Ads takes only 100 IPv4 addresses per campaign, so copy the first 100 IPv4 lines and skip any IPv6 addresses.</li>
+    <li><strong>It shows your store's conversion rate with bots taken out</strong>, and flags campaigns where a large share of the traffic is bots, so a campaign isn't judged on traffic that could never buy.</li>
+  </ul>
+  <p>It doesn't block traffic, change your ad accounts, or edit your email lists. You decide what to exclude and where. Free and paid plans available. See the <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-bot-traffic-cost-ads-email&amp;utm_content=features">ClearSignal listing on the Shopify App Store</a> for features and plans.</p>
+
+  <h2>Common questions</h2>
+  <h3>Does Google Ads charge me for bot clicks?</h3>
+  <p>Not for invalid traffic Google detects before billing. If Google finds invalid activity after you were charged, it can issue a credit in the next billing cycle, and you can ask Google to investigate clicks from the last 60 days. Bot clicks Google does not identify as invalid are charged like any other click.</p>
+  <h3>How many IP addresses can I exclude in Google Ads and Microsoft Ads?</h3>
+  <p>Google Ads allows up to 500 IP addresses per campaign, and also has an account-level list. Microsoft Ads allows up to 100 IP addresses or ranges per campaign, IPv4 only.</p>
+  <h3>Do fake email signups cost me money?</h3>
+  <p>Often, yes. Email platforms that bill by contacts, such as Klaviyo's active profiles, count bot signups until you suppress or delete them. Bot addresses also raise hard bounces and spam complaints and lower open rates, which can hurt delivery to your real subscribers.</p>
+  <h3>How do I stop fake signups on my Shopify store?</h3>
+  <p>Shopify turns hCaptcha on by default for customer account, contact and comment forms, so keep it on. Use double opt-in for email lists, review new signups for bursts and nonsense names, and suppress or delete the fake ones. Shopify lets you delete customer profiles in bulk, but deleting can't be undone.</p>
+  <h3>How do I estimate what bot traffic costs my store?</h3>
+  <p>For ads, multiply your monthly ad spend by the share of your paid visits that are bots. For email, multiply the number of bot profiles on your list by what your email platform charges per contact. Both are estimates: ad platforms already filter some invalid clicks, and bot shares change from week to week.</p>
+
+  <div class="answer">
+    <p><strong>To see your own numbers:</strong> <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-bot-traffic-cost-ads-email&amp;utm_content=bottom">install ClearSignal from the Shopify App Store</a>. It measures bot traffic on your store, estimates what it costs in ad spend, and builds IP exclusion lists for Google Ads and Microsoft Ads. It doesn't block anyone. Free and paid plans available.</p>
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/guides/shopify-bot-traffic/">Shopify bot traffic: why sessions spiked and conversion rate dropped</a></li>
+    <li><a href="/guides/shopify-bot-traffic-singapore-china/">Shopify traffic from Singapore, China, Council Bluffs or Ashburn: bots or customers?</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="muted">
+    <li><a href="https://support.google.com/google-ads/answer/11182074">Google Ads Help: About invalid traffic</a></li>
+    <li><a href="https://support.google.com/google-ads/answer/2456098">Google Ads Help: Exclude IP addresses</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_addexclusions">Microsoft Advertising Help: Exclude IP addresses (updated July 27, 2026)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/intro-to-shopify/bots/identifying-bot-activity">Shopify Help Center: Identifying bot activity on your online store</a></li>
+    <li><a href="https://help.shopify.com/en/manual/intro-to-shopify/bots/bot-filtering">Shopify Help Center: Bot filtering</a></li>
+    <li><a href="https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/session-measurement-update">Shopify Help Center: Session measurement update (September 2026)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/intro-to-shopify/bots/dealing-with-bots">Shopify Help Center: Dealing with bots (hCaptcha, bulk deleting customers)</a></li>
+    <li><a href="https://shopify.dev/docs/storefronts/themes/trust-security/captcha">Shopify developer docs: hCaptcha on theme forms</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/email-delivery">Shopify Help Center: Shopify Messaging email delivery</a></li>
+    <li><a href="https://help.klaviyo.com/hc/en-us/articles/9890182538011">Klaviyo Help Center: Bot signups and list bombing (updated October 25, 2026)</a></li>
+    <li><a href="https://help.klaviyo.com/hc/en-us/articles/17543571835675-Understanding-your-account-usage">Klaviyo Help Center: Understanding your account usage (updated November 9, 2026)</a></li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Questions: <a href="mailto:support@alpenglowsoftware.com">support@alpenglowsoftware.com</a></p>
+</main>
+<footer>&copy; 2026 Alpenglow Software LLC · <a href="https://legal.alpenglowsoftware.com/">All legal documents</a> · <a href="/support/">Support</a></footer>
+</body>
+</html>
