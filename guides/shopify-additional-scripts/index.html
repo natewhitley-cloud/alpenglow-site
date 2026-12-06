@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify additional scripts are gone: where tracking went · Alpenglow Software</title>
+  <meta name="description" content="Shopify's order status page additional scripts no longer run. What stopped, what replaces it (app pixels, custom pixels), and how to test your tracking.">
+  <link rel="canonical" href="https://alpenglowsoftware.com/guides/shopify-additional-scripts/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpenglow Software">
+  <meta property="og:title" content="Shopify additional scripts are gone: where your tracking went">
+  <meta property="og:description" content="Shopify's order status page additional scripts no longer run. What stopped, what replaces it (app pixels, custom pixels), and how to test your tracking.">
+  <meta property="og:url" content="https://alpenglowsoftware.com/guides/shopify-additional-scripts/">
+  <meta property="og:image" content="https://alpenglowsoftware.com/assets/alpenglow-share.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Shopify additional scripts are gone: where your tracking went",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": { "@type": "Organization", "name": "Alpenglow Software LLC", "url": "https://alpenglowsoftware.com/" },
+        "publisher": { "@id": "https://alpenglowsoftware.com/#org" },
+        "mainEntityOfPage": "https://alpenglowsoftware.com/guides/shopify-additional-scripts/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do Shopify additional scripts still work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not on the Thank you and Order status pages. Shopify's developer documentation says checkout.liquid and additional scripts were sunset there on August 28, 2025, and script tags on those pages ended on August 28, 2025 for Plus stores and August 26, 2026 for other stores. Tracking for those pages now runs through pixels." }
+          },
+          {
+            "@type": "Question",
+            "name": "What replaces additional scripts on Shopify?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pixels, managed in Settings, then Customer events. Shopify recommends an app pixel from the tracking service's own app where one exists, and a custom pixel only for custom tracking needs. Content shown to customers on the Thank you page comes from app blocks instead." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I test conversion tracking on the Shopify Thank you page?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In Settings, then Customer events, check that the pixel shows Connected, then click Test to open the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a Shopify custom pixel do everything my old script did?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not always. Custom pixels run in a sandbox, so they can't show buttons, banners or forms, and scripts that read the page directly may not work. Shopify doesn't support adding or using custom pixels, so check with the tracking service before you rely on one." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I still need to remove checkout.liquid from my theme?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It no longer runs on the Thank you and Order status pages, so it can't break anything there. Shopify says stores that still use it for those pages must upgrade. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root { color-scheme: light dark; --bg:#ffffff; --ink:#1a1a2e; --muted:#6b7280; --rule:#e5e7eb; --tint:#f3f9f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111318; --ink:#e8e9ee; --muted:#9aa0ab; --rule:#2a2e37; --tint:#171b1f; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:56px 16px; }
+    h1 { font-size:28px; line-height:1.25; margin:0 0 8px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:16px; margin:20px 0 4px; }
+    p { margin:8px 0; } .muted { color:var(--muted); } a { color:inherit; }
+    .answer { background:var(--tint); border:1px solid var(--rule); border-radius:8px; padding:12px 16px; margin:20px 0; }
+    .wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { font-size:13px; color:var(--muted); font-weight:600; }
+    code { font-size:14px; overflow-wrap:anywhere; }
+    ul, ol { padding-left:22px; margin:8px 0; } li { margin:4px 0; }
+    footer { max-width:760px; margin:0 auto; padding:24px 16px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<a class="ag-skip" href="#main">Skip to content</a>
+<header class="ag-header">
+  <div class="ag-header-inner">
+    <a class="ag-logo" href="/"><img src="/assets/icons/alpenglow.png" alt="" width="28" height="28"><span>Alpenglow Software</span></a>
+    <nav class="ag-nav" aria-label="Main">
+      <ul>
+        <li><a href="/shopify/">Shopify apps</a></li>
+        <li><a href="/monday/">monday.com apps</a></li>
+        <li><a href="/guides/" aria-current="true">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
+  <h1>Shopify additional scripts are gone: where your tracking went</h1>
+  <p class="muted">Updated December 6, 2026</p>
+
+  <div class="answer">
+    <p><strong>Short answer:</strong> the additional scripts box for the Thank you and Order status pages no longer runs. Conversion tags, affiliate codes and survey snippets that lived there have stopped, on Plus and non-Plus stores alike. Tracking on those pages now runs through pixels, managed in Settings, then Customer events. Use each service's own app pixel where one exists, a custom pixel only when there isn't one, and then place a test order to confirm your conversions are recorded again.</p>
+  </div>
+
+  <h2>The dates</h2>
+  <p>Shopify's developer documentation gives these dates for the Thank you and Order status pages:</p>
+  <div class="wrap">
+  <table>
+    <tr><th>What</th><th>Stopped working</th></tr>
+    <tr><td>checkout.liquid and additional scripts</td><td>August 28, 2025</td></tr>
+    <tr><td>Script tags on those pages, Shopify Plus stores</td><td>August 28, 2025</td></tr>
+    <tr><td>Script tags on those pages, all other stores</td><td>August 26, 2026</td></tr>
+  </table>
+  </div>
+  <p>All of those dates have passed. If a tag only ran from additional scripts, it hasn't run since. Script tags on your storefront pages (home, product, collection, cart) are a separate change with its own deadline of March 1, 2027; see <a href="/guides/shopify-script-tag-deprecation/">which apps on your store will break when script tags stop</a>.</p>
+
+  <h2>What usually lived in additional scripts</h2>
+  <ul>
+    <li><strong>Conversion tracking</strong> for ad platforms, such as purchase events for Google Ads or Meta.</li>
+    <li><strong>Analytics</strong> purchase events sent from the Thank you page.</li>
+    <li><strong>Affiliate and referral codes</strong> that record a sale for a partner.</li>
+    <li><strong>Post-purchase surveys</strong> ("How did you hear about us?") and review requests.</li>
+    <li><strong>Custom messages</strong> shown to customers after they ordered.</li>
+  </ul>
+  <p>The first three are tracking, which moves to pixels. The last two show something to the customer, which pixels can't do (see below); those move to apps that add blocks to the Thank you page.</p>
+
+  <h2>Step by step: get your tracking back</h2>
+  <ol>
+    <li><strong>List what you used to run.</strong> Check any copy of your old scripts you or your developer kept, and old theme copies for a <code>checkout.liquid</code> file. Ask your agency or developer what they added. Then look in each ad, analytics and affiliate account for conversions that dropped off around the dates above.</li>
+    <li><strong>Use the service's own app where there is one.</strong> Shopify recommends an app pixel from an app connected to the service, for better security and automatic updates. If you've installed an app pixel and added no extra code, Shopify says you don't need to migrate anything.</li>
+    <li><strong>Use a custom pixel only for what's left.</strong> In Settings, then Customer events, you can add a custom pixel with your own code. Shopify calls this an advanced feature that needs JavaScript knowledge, and says adding and using custom pixels is unsupported by Shopify. Ask the tracking service for its pixel version of the code rather than pasting the old script in.</li>
+    <li><strong>Don't track the same purchase twice.</strong> If an app pixel and a custom pixel both send purchases to the same service, you'll double count. Shopify suggests migrating pixels during a quiet period to avoid duplicated or missed events.</li>
+    <li><strong>Test it.</strong> See the next section.</li>
+    <li><strong>Check the post-purchase page too.</strong> If your store uses a post-purchase app, Shopify says to also check the Additional scripts field in the Post-purchase page section of your checkout settings. Scripts saved there run only on the post-purchase page.</li>
+  </ol>
+
+  <h2>How to test your tracking</h2>
+  <ol>
+    <li>Go to Settings, then Customer events, and check the pixel's Status says Connected. If it doesn't, click Connect.</li>
+    <li>Click Test to open the Shopify Pixel Helper, then browse your store.</li>
+    <li>To test the Thank you page, place a test order and check that the <code>checkout_completed</code> event fires. A green dot means the event worked; a red dot means it failed.</li>
+    <li>Test one pixel at a time: the Pixel Helper tests only one pixel at once.</li>
+    <li>Check the result in the service itself. For Meta, Shopify says to confirm the pixel in Meta's Ads Manager, and that new pixels show data only after customer activity.</li>
+  </ol>
+  <p>If events fire for you but not for some customers, check your cookie banner and customer privacy settings: pixels respect visitor consent.</p>
+
+  <h2>What custom pixels can't do</h2>
+  <p>Custom pixels run in a sandbox, separate from your store's pages. Shopify's documentation says:</p>
+  <ul>
+    <li>They can't show buttons, forms, banners or pop-ups.</li>
+    <li>Scripts that read the page directly, such as scraping the order total from the page, may not work. Use the customer events Shopify sends instead.</li>
+    <li>Not all pixel functions work in the sandbox, so you might need help from the tracking service.</li>
+  </ul>
+
+  <h2>Meta and Google pixels added by hand</h2>
+  <p>Shopify's pixel migration page says that, as of February 2025, Meta pixels and Google Universal Analytics tags not set up through their apps were removed from the Preferences page and converted to custom pixels, and that measurement may be worse that way. It also says anything in the Additional Google Analytics JavaScript box is dropped. If you added a Meta pixel to your theme code by hand, Shopify says to remove that code before you add your Meta pixel ID.</p>
+
+  <h2>Where GhostCode fits</h2>
+  <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=middle">GhostCode</a>, a Shopify app that finds code left in your theme by apps you've removed. GhostCode can't see what was in your additional scripts box, and it doesn't set up pixels. It can flag a leftover <code>checkout.liquid</code> file in your theme and describe what it contained, such as scripts and tracking snippets, so you know what has stopped running. It never changes your live theme. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=features">GhostCode listing on the Shopify App Store</a> for features and plans, including which plans check checkout.liquid.</p>
+
+  <h2>Common questions</h2>
+  <h3>Do Shopify additional scripts still work?</h3>
+  <p>Not on the Thank you and Order status pages. Shopify's developer documentation says checkout.liquid and additional scripts were sunset there on August 28, 2025, and script tags on those pages ended on August 28, 2025 for Plus stores and August 26, 2026 for other stores. Tracking for those pages now runs through pixels.</p>
+  <h3>What replaces additional scripts on Shopify?</h3>
+  <p>Pixels, managed in Settings, then Customer events. Shopify recommends an app pixel from the tracking service's own app where one exists, and a custom pixel only for custom tracking needs. Content shown to customers on the Thank you page comes from app blocks instead.</p>
+  <h3>How do I test conversion tracking on the Shopify Thank you page?</h3>
+  <p>In Settings, then Customer events, check that the pixel shows Connected, then click Test to open the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time.</p>
+  <h3>Can a Shopify custom pixel do everything my old script did?</h3>
+  <p>Not always. Custom pixels run in a sandbox, so they can't show buttons, banners or forms, and scripts that read the page directly may not work. Shopify doesn't support adding or using custom pixels, so check with the tracking service before you rely on one.</p>
+  <h3>Do I still need to remove checkout.liquid from my theme?</h3>
+  <p>It no longer runs on the Thank you and Order status pages, so it can't break anything there. Shopify says stores that still use it for those pages must upgrade. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run.</p>
+
+  <div class="answer">
+    <p><strong>To find what's left in your theme:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It finds code left behind by removed apps and never changes your live theme. Free and paid plans available.</p>
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/guides/shopify-script-tag-deprecation/">Shopify script tags stop working March 1, 2027: which apps on your store will break</a></li>
+    <li><a href="/guides/remove-leftover-shopify-app-code/">How to remove leftover code from uninstalled Shopify apps</a></li>
+    <li><a href="/guides/check-shopify-store-for-malware/">How to check your Shopify store for malware</a></li>
+    <li><a href="/guides/shopify-conversion-rate-wrong/">Why your Shopify conversion rate looks wrong</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="muted">
+    <li><a href="https://shopify.dev/docs/storefronts/themes/architecture/layouts/checkout-liquid">Shopify developer docs: checkout.liquid</a></li>
+    <li><a href="https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations/customization-options">Shopify Help Center: Checkout customization options (pixels on the Thank you page)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/overview">Shopify Help Center: Pixels overview</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels">Shopify Help Center: Custom pixels</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels/testing">Shopify Help Center: Testing custom pixels</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels">Shopify Help Center: App pixels</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration">Shopify Help Center: Pixel migration</a></li>
+    <li><a href="https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-pixel">Shopify Help Center: Meta pixel</a></li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Questions: <a href="mailto:support@alpenglowsoftware.com">support@alpenglowsoftware.com</a></p>
+</main>
+<footer>&copy; 2026 Alpenglow Software LLC · <a href="https://legal.alpenglowsoftware.com/">All legal documents</a> · <a href="/support/">Support</a></footer>
+</body>
+</html>

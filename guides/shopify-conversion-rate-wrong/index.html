@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why your Shopify conversion rate looks wrong · Alpenglow Software</title>
+  <meta name="description" content="Your orders didn't change but your Shopify conversion rate did. The five usual causes, from the September 2026 session update to bots and cookie consent.">
+  <link rel="canonical" href="https://alpenglowsoftware.com/guides/shopify-conversion-rate-wrong/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alpenglow Software">
+  <meta property="og:title" content="Why your Shopify conversion rate looks wrong">
+  <meta property="og:description" content="Your orders didn't change but your Shopify conversion rate did. The five usual causes, from the September 2026 session update to bots and cookie consent.">
+  <meta property="og:url" content="https://alpenglowsoftware.com/guides/shopify-conversion-rate-wrong/">
+  <meta property="og:image" content="https://alpenglowsoftware.com/assets/alpenglow-share.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why your Shopify conversion rate looks wrong",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": { "@type": "Organization", "name": "Alpenglow Software LLC", "url": "https://alpenglowsoftware.com/" },
+        "publisher": { "@id": "https://alpenglowsoftware.com/#org" },
+        "mainEntityOfPage": "https://alpenglowsoftware.com/guides/shopify-conversion-rate-wrong/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Shopify calculate conversion rate?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Shopify divides the number of sessions that completed checkout by the total number of sessions. It counts sessions, not visitors and not orders, so a change in your session count changes your conversion rate even when sales stay the same." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my Shopify conversion rate change in September 2026?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Shopify changed how it measures sessions between September 21 and 23, 2026. Sessions now follow continued activity instead of ending at midnight UTC, some sessions without a pageview are counted, and identified bot sessions are filtered out by default. Orders and sales weren't affected. Shopify says to use data from after the update as your new baseline." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my Shopify conversion rate different from Google Analytics?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The two tools count differently. Shopify lists the reasons: page reloads and visitors are counted differently, session definitions differ, Google can only count visitors with JavaScript and cookies turned on, browser extensions can block Google Analytics, reporting time zones can differ, and the tracking mechanisms aren't the same." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Shopify remove bots from conversion rate?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward, it is designed to be conservative, and some places such as the Home page and Live View show sessions without the filter." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a cookie banner change my conversion rate?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. When a cookie banner is active in a region, Shopify collects data from visitors there only after they consent. Shopify says this shows up as lower session counts and changes in metrics that rely on sessions, including conversion rate." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root { color-scheme: light dark; --bg:#ffffff; --ink:#1a1a2e; --muted:#6b7280; --rule:#e5e7eb; --tint:#f3f9f7; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111318; --ink:#e8e9ee; --muted:#9aa0ab; --rule:#2a2e37; --tint:#171b1f; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:56px 16px; }
+    h1 { font-size:28px; line-height:1.25; margin:0 0 8px; } h2 { font-size:20px; margin:36px 0 8px; } h3 { font-size:16px; margin:20px 0 4px; }
+    p { margin:8px 0; } .muted { color:var(--muted); } a { color:inherit; }
+    .answer { background:var(--tint); border:1px solid var(--rule); border-radius:8px; padding:12px 16px; margin:20px 0; }
+    .wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { font-size:13px; color:var(--muted); font-weight:600; }
+    code { font-size:14px; overflow-wrap:anywhere; }
+    ul, ol { padding-left:22px; margin:8px 0; } li { margin:4px 0; }
+    footer { max-width:760px; margin:0 auto; padding:24px 16px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+<a class="ag-skip" href="#main">Skip to content</a>
+<header class="ag-header">
+  <div class="ag-header-inner">
+    <a class="ag-logo" href="/"><img src="/assets/icons/alpenglow.png" alt="" width="28" height="28"><span>Alpenglow Software</span></a>
+    <nav class="ag-nav" aria-label="Main">
+      <ul>
+        <li><a href="/shopify/">Shopify apps</a></li>
+        <li><a href="/monday/">monday.com apps</a></li>
+        <li><a href="/guides/" aria-current="true">Guides</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <p class="muted"><a href="/">Alpenglow Software</a> · <a href="/guides/">Guides</a></p>
+  <h1>Why your Shopify conversion rate looks wrong</h1>
+  <p class="muted">Updated December 6, 2026</p>
+
+  <div class="answer">
+    <p><strong>Short answer:</strong> Shopify's conversion rate is sessions that completed checkout divided by all sessions. When it jumps or drops and your orders didn't, the session count moved, not your sales. The usual causes are Shopify's session measurement update (September 21 to 23, 2026), bot sessions, a cookie banner that holds back sessions until visitors consent, and comparing Shopify with Google Analytics, which counts differently. Check which one applies before you change your store or your ads.</p>
+  </div>
+
+  <h2>How Shopify calculates conversion rate</h2>
+  <p>Shopify describes conversion rate as the percentage of sessions that resulted in a purchase. The breakdown in your behavior reports has four steps: all sessions, sessions with cart additions, sessions that reached checkout, and sessions that completed checkout. Each step's rate is that step's sessions divided by all sessions.</p>
+  <p>Two things follow from that:</p>
+  <ul>
+    <li><strong>It counts sessions, not visitors or orders.</strong> One visitor can have several sessions, and a customer can make more than one purchase in a single session.</li>
+    <li><strong>The bottom of the fraction matters as much as the top.</strong> Anything that adds or removes sessions moves your conversion rate, even when sales are flat.</li>
+  </ul>
+
+  <h2>The five usual causes</h2>
+  <div class="wrap">
+  <table>
+    <tr><th>Cause</th><th>What you see</th><th>How to confirm</th></tr>
+    <tr><td>Session measurement update (September 21 to 23, 2026)</td><td>A step change in sessions and conversion rate around those dates, with no change in orders</td><td>Compare orders and sessions for the weeks before and after. If only sessions moved, this is it</td></tr>
+    <tr><td>Bot sessions</td><td>Sessions spike with no orders, often from one country, city or referrer</td><td>Switch the Human or bot session filter in your sessions report and compare</td></tr>
+    <tr><td>Cookie banner and consent</td><td>Fewer sessions from regions where your banner is active, such as the EU and UK</td><td>Check your customer privacy settings for the regions where the banner shows</td></tr>
+    <tr><td>Comparing with Google Analytics</td><td>Shopify and GA4 show different conversion rates for the same period</td><td>Expected. The two count sessions differently (see below)</td></tr>
+    <tr><td>Looking at an unfiltered screen</td><td>The Home page or Live View disagrees with your reports</td><td>Shopify says those show session data without the bot filter. Use your reports for conversion rate</td></tr>
+  </table>
+  </div>
+
+  <h2>1. The September 2026 session measurement update</h2>
+  <p>Shopify rolled out a new way of measuring sessions between September 21 and 23, 2026. According to Shopify's Help Center:</p>
+  <ul>
+    <li>Sessions are based on continued customer activity and end after 30 minutes of inactivity, instead of ending at midnight UTC.</li>
+    <li>Some sessions that didn't include a pageview are now counted, such as a customer going straight to checkout from a cart link.</li>
+    <li>Identified bot sessions are filtered out of session-related reports by default.</li>
+  </ul>
+  <p>Your orders, sales and customer counts weren't affected, and your historical data wasn't deleted or reprocessed. But Shopify says that even with the same filter setting, sessions measured before the update aren't directly comparable with sessions measured after it. Its advice: use data from after the update as your new baseline for conversion rate and other session-based metrics.</p>
+  <p><strong>What to do:</strong> if you're comparing this month to last year, or to August 2026, your conversion rate trend crosses the update. Start your comparison from late September 2026 instead, and compare orders and revenue, which didn't change, for the longer view.</p>
+
+  <h2>2. Bot sessions</h2>
+  <p>Bots add sessions that never buy, which pulls conversion rate down. Shopify now filters the bot sessions it identifies out of session reports by default, but there are limits:</p>
+  <ul>
+    <li>Bot classification only applies to sessions from October 7, 2025 onward. Older sessions can't be classified.</li>
+    <li>Shopify says its classification is designed to be conservative, so some bots get counted as human.</li>
+    <li>Some screens, including the Home page and Live View, show session data without the filter.</li>
+  </ul>
+  <p>Shopify's own example shows the size of the effect: 1,000 sessions and 35 checkouts is a 3.5% conversion rate, but if the human sessions convert at 4%, Shopify suggests treating 4% as your "true" rate. For the step-by-step check of a bot spike, see <a href="/guides/shopify-bot-traffic/">Shopify bot traffic: why sessions spiked and conversion rate dropped</a>. If the spike comes from Singapore, China, Ashburn or Council Bluffs, see <a href="/guides/shopify-bot-traffic-singapore-china/">bots or customers from those locations</a>.</p>
+
+  <h2>3. Your cookie banner</h2>
+  <p>When a cookie banner is active in specific regions, Shopify collects data from visitors in those regions only after they consent. Shopify says this shows up as lower session counts and changes in other metrics that rely on sessions, including conversion rate. It applies whether the banner is Shopify's own or a privacy app that uses Shopify's Customer Privacy API.</p>
+  <p><strong>What to do:</strong> if your conversion rate moved when you turned on a banner or changed its regions, that change is the likely cause. Compare conversion rate by country for regions with and without the banner.</p>
+
+  <h2>4. Comparing Shopify with Google Analytics</h2>
+  <p>Shopify and GA4 will rarely match. Shopify's Help Center lists why:</p>
+  <ul>
+    <li>Page reloads and unique visitors are counted differently.</li>
+    <li>Session definitions differ, and some tools count search bots as visitors while others don't.</li>
+    <li>Google can only count visitors with JavaScript and cookies turned on.</li>
+    <li>Browser extensions can block Google Analytics from tracking sessions and purchases.</li>
+    <li>Reporting time zones can differ.</li>
+    <li>The tracking mechanisms aren't the same.</li>
+  </ul>
+  <p><strong>What to do:</strong> pick one tool as your source for conversion rate and track its trend, rather than trying to make the two agree. If you use GA4 for ad decisions, check that its purchase events are still arriving after any checkout change.</p>
+
+  <h2>5. Channel and campaign numbers</h2>
+  <p>Shopify credits a conversion to the customer's last session before the purchase. A customer who first clicked an ad and came back later on their own can show up as a direct visit. A campaign can look like it converts poorly when it's starting purchases that finish elsewhere, or when much of its traffic is bots.</p>
+
+  <h2>A quick check, in order</h2>
+  <ol>
+    <li><strong>Look at orders first.</strong> If orders and revenue are steady, your store isn't selling less. Something changed in how sessions are counted.</li>
+    <li><strong>Check the dates.</strong> Does the change line up with September 21 to 23, 2026? If so, treat late September as your new starting point.</li>
+    <li><strong>Check the bot filter.</strong> In your sessions report, compare Human, Bot and all sessions for the period. A burst of bot sessions points to cause 2.</li>
+    <li><strong>Check consent.</strong> Did you add or change a cookie banner around the time it moved?</li>
+    <li><strong>Check which screen you're on.</strong> Use reports, not the Home page or Live View, and don't compare across tools.</li>
+  </ol>
+
+  <h2>Where ClearSignal fits</h2>
+  <p>We make <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=middle">ClearSignal: Bot &amp; AI Traffic</a>, a Shopify app that measures bot and AI agent traffic on your store as a second opinion next to Shopify's own filtering. For this guide's question, it shows your store's conversion rate with bots taken out, and flags campaigns where a large share of the traffic is bots, so a campaign isn't judged on traffic that could never buy. It doesn't block traffic or change your Shopify reports. Free and paid plans available. See the <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=features">ClearSignal listing on the Shopify App Store</a> for features and plans.</p>
+
+  <h2>Common questions</h2>
+  <h3>How does Shopify calculate conversion rate?</h3>
+  <p>Shopify divides the number of sessions that completed checkout by the total number of sessions. It counts sessions, not visitors and not orders, so a change in your session count changes your conversion rate even when sales stay the same.</p>
+  <h3>Why did my Shopify conversion rate change in September 2026?</h3>
+  <p>Shopify changed how it measures sessions between September 21 and 23, 2026. Sessions now follow continued activity instead of ending at midnight UTC, some sessions without a pageview are counted, and identified bot sessions are filtered out by default. Orders and sales weren't affected. Shopify says to use data from after the update as your new baseline.</p>
+  <h3>Why is my Shopify conversion rate different from Google Analytics?</h3>
+  <p>The two tools count differently. Shopify lists the reasons: page reloads and visitors are counted differently, session definitions differ, Google can only count visitors with JavaScript and cookies turned on, browser extensions can block Google Analytics, reporting time zones can differ, and the tracking mechanisms aren't the same.</p>
+  <h3>Does Shopify remove bots from conversion rate?</h3>
+  <p>In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward, it is designed to be conservative, and some places such as the Home page and Live View show sessions without the filter.</p>
+  <h3>Can a cookie banner change my conversion rate?</h3>
+  <p>Yes. When a cookie banner is active in a region, Shopify collects data from visitors there only after they consent. Shopify says this shows up as lower session counts and changes in metrics that rely on sessions, including conversion rate.</p>
+
+  <div class="answer">
+    <p><strong>To see your conversion rate without bots:</strong> <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=bottom">install ClearSignal from the Shopify App Store</a>. It measures bot traffic on your store and shows the conversion rate with bots taken out. It doesn't block anyone. Free and paid plans available.</p>
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="/guides/shopify-bot-traffic/">Shopify bot traffic: why sessions spiked and conversion rate dropped</a></li>
+    <li><a href="/guides/shopify-bot-traffic-singapore-china/">Shopify traffic from Singapore, China, Council Bluffs or Ashburn: bots or customers?</a></li>
+    <li><a href="/guides/shopify-bot-traffic-cost-ads-email/">What bot traffic and fake signups cost your Shopify store in ads and email</a></li>
+    <li><a href="/guides/shopify-additional-scripts/">Shopify additional scripts are gone: where your tracking went</a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="muted">
+    <li><a href="https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/session-measurement-update">Shopify Help Center: Session measurement update (September 2026)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports">Shopify Help Center: Behavior reports (conversion rate)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/reports-and-analytics/discrepancies">Shopify Help Center: Analytics discrepancies</a></li>
+    <li><a href="https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/customer-discrepancies">Shopify Help Center: Customer discrepancies (cookie banners and consent)</a></li>
+    <li><a href="https://help.shopify.com/en/manual/intro-to-shopify/bots/bot-filtering">Shopify Help Center: Bot filtering</a></li>
+  </ul>
+  <p class="muted" style="margin-top:24px">Questions: <a href="mailto:support@alpenglowsoftware.com">support@alpenglowsoftware.com</a></p>
+</main>
+<footer>&copy; 2026 Alpenglow Software LLC · <a href="https://legal.alpenglowsoftware.com/">All legal documents</a> · <a href="/support/">Support</a></footer>
+</body>
+</html>

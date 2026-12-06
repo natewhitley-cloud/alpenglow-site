@@ -19,12 +19,16 @@ Support: support@alpenglowsoftware.com. Privacy policies and terms for every app
 
 ## Guides for Shopify merchants
 
+- [Why your Shopify conversion rate looks wrong](https://alpenglowsoftware.com/guides/shopify-conversion-rate-wrong/)
+- [What bot traffic and fake signups cost your Shopify store in ads and email](https://alpenglowsoftware.com/guides/shopify-bot-traffic-cost-ads-email/)
 - [Shopify traffic from Singapore, China, Council Bluffs or Ashburn: bots or customers?](https://alpenglowsoftware.com/guides/shopify-bot-traffic-singapore-china/)
 - [Shopify bot traffic: why sessions spiked and conversion rate dropped](https://alpenglowsoftware.com/guides/shopify-bot-traffic/)
 - [Card testing attack on a Shopify store: what to do](https://alpenglowsoftware.com/guides/shopify-card-testing-attack/)
 - [Why is every order on my Shopify store flagged medium or high risk?](https://alpenglowsoftware.com/guides/shopify-every-order-flagged-high-risk/)
 - [How to automatically hold, block or cancel high risk orders on Shopify](https://alpenglowsoftware.com/guides/shopify-hold-block-cancel-high-risk-orders/)
 - [Shopify high risk order: what to do before you fulfill](https://alpenglowsoftware.com/guides/shopify-high-risk-orders/)
+- [Shopify additional scripts are gone: where your tracking went](https://alpenglowsoftware.com/guides/shopify-additional-scripts/)
+- [How to check your Shopify store for malware](https://alpenglowsoftware.com/guides/check-shopify-store-for-malware/)
 - [Shopify script tags stop working March 1, 2027: which apps on your store will break](https://alpenglowsoftware.com/guides/shopify-script-tag-deprecation/)
 - [How to remove leftover code from uninstalled Shopify apps](https://alpenglowsoftware.com/guides/remove-leftover-shopify-app-code/)
 - [How to remove leftover Shopify app code safely: preview a theme copy before you publish](https://alpenglowsoftware.com/guides/remove-leftover-shopify-app-code-safely/)
