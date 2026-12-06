@@ -42,7 +42,7 @@
           {
             "@type": "Question",
             "name": "How do I test conversion tracking on the Shopify Thank you page?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In Settings, then Customer events, check that the pixel shows Connected, then click Test to open the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time." }
+            "acceptedAnswer": { "@type": "Answer", "text": "For a custom pixel, check in Settings, then Customer events, that it shows Connected, then click Test to open the Shopify Pixel Helper. For an app pixel, use the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time." }
           },
           {
             "@type": "Question",
@@ -52,7 +52,7 @@
           {
             "@type": "Question",
             "name": "Do I still need to remove checkout.liquid from my theme?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It no longer runs on the Thank you and Order status pages, so it can't break anything there. Shopify says stores that still use it for those pages must upgrade. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It no longer runs on the Thank you and Order status pages, so leaving it doesn't break anything. Anything it did there now has to come from pixels or app blocks. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run." }
           }
         ]
       }
@@ -125,18 +125,18 @@
 
   <h2>Step by step: get your tracking back</h2>
   <ol>
-    <li><strong>List what you used to run.</strong> Check any copy of your old scripts you or your developer kept, and old theme copies for a <code>checkout.liquid</code> file. Ask your agency or developer what they added. Then look in each ad, analytics and affiliate account for conversions that dropped off around the dates above.</li>
+    <li><strong>List what you used to run.</strong> Check any copy of your old scripts you or your developer kept, and old theme copies for a <code>checkout.liquid</code> file. Ask your agency or developer what they added. Then look in each ad, analytics and affiliate account for conversions that dropped off around your store's upgrade: August 28, 2025 for Plus stores, and by August 26, 2026 for other stores.</li>
     <li><strong>Use the service's own app where there is one.</strong> Shopify recommends an app pixel from an app connected to the service, for better security and automatic updates. If you've installed an app pixel and added no extra code, Shopify says you don't need to migrate anything.</li>
     <li><strong>Use a custom pixel only for what's left.</strong> In Settings, then Customer events, you can add a custom pixel with your own code. Shopify calls this an advanced feature that needs JavaScript knowledge, and says adding and using custom pixels is unsupported by Shopify. Ask the tracking service for its pixel version of the code rather than pasting the old script in.</li>
     <li><strong>Don't track the same purchase twice.</strong> If an app pixel and a custom pixel both send purchases to the same service, you'll double count. Shopify suggests migrating pixels during a quiet period to avoid duplicated or missed events.</li>
     <li><strong>Test it.</strong> See the next section.</li>
-    <li><strong>Check the post-purchase page too.</strong> If your store uses a post-purchase app, Shopify says to also check the Additional scripts field in the Post-purchase page section of your checkout settings. Scripts saved there run only on the post-purchase page.</li>
+    <li><strong>Check the post-purchase page too.</strong> If your store uses a post-purchase app, Shopify says to also check the Additional scripts field in the Post-purchase page section of your checkout settings, where a second copy of your purchase tracking can sit. Scripts saved there run only on the post-purchase page, so don't rely on it as your only purchase event.</li>
   </ol>
 
   <h2>How to test your tracking</h2>
   <ol>
-    <li>Go to Settings, then Customer events, and check the pixel's Status says Connected. If it doesn't, click Connect.</li>
-    <li>Click Test to open the Shopify Pixel Helper, then browse your store.</li>
+    <li>For a custom pixel, go to Settings, then Customer events, and check its Status says Connected. If it doesn't, click Connect. Then click Test to open the Shopify Pixel Helper and browse your store.</li>
+    <li>For an app pixel, use the Shopify Pixel Helper, or the test tools in the tracking service's own app.</li>
     <li>To test the Thank you page, place a test order and check that the <code>checkout_completed</code> event fires. A green dot means the event worked; a red dot means it failed.</li>
     <li>Test one pixel at a time: the Pixel Helper tests only one pixel at once.</li>
     <li>Check the result in the service itself. For Meta, Shopify says to confirm the pixel in Meta's Ads Manager, and that new pixels show data only after customer activity.</li>
@@ -152,7 +152,7 @@
   </ul>
 
   <h2>Meta and Google pixels added by hand</h2>
-  <p>Shopify's pixel migration page says that, as of February 2025, Meta pixels and Google Universal Analytics tags not set up through their apps were removed from the Preferences page and converted to custom pixels, and that measurement may be worse that way. It also says anything in the Additional Google Analytics JavaScript box is dropped. If you added a Meta pixel to your theme code by hand, Shopify says to remove that code before you add your Meta pixel ID.</p>
+  <p>Shopify's pixel migration page says that, as of February 2025, Meta pixels and Google Universal Analytics tags not set up through their apps were removed from the Preferences page and converted to custom pixels, and that measurement may be worse that way. It also says anything in the Additional Google Analytics JavaScript box is dropped. If you added a Meta pixel to your theme code by hand, Shopify says to remove that code before you add your Meta pixel ID. If you then connect the Meta or Google app, delete the converted custom pixel in Customer events once the app pixel is working, so purchases aren't counted twice.</p>
 
   <h2>Where GhostCode fits</h2>
   <p>We make <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=middle">GhostCode</a>, a Shopify app that finds code left in your theme by apps you've removed. GhostCode can't see what was in your additional scripts box, and it doesn't set up pixels. It can flag a leftover <code>checkout.liquid</code> file in your theme and describe what it contained, such as scripts and tracking snippets, so you know what has stopped running. It never changes your live theme. Free and paid plans available. See the <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=features">GhostCode listing on the Shopify App Store</a> for features and plans, including which plans check checkout.liquid.</p>
@@ -163,11 +163,11 @@
   <h3>What replaces additional scripts on Shopify?</h3>
   <p>Pixels, managed in Settings, then Customer events. Shopify recommends an app pixel from the tracking service's own app where one exists, and a custom pixel only for custom tracking needs. Content shown to customers on the Thank you page comes from app blocks instead.</p>
   <h3>How do I test conversion tracking on the Shopify Thank you page?</h3>
-  <p>In Settings, then Customer events, check that the pixel shows Connected, then click Test to open the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time.</p>
+  <p>For a custom pixel, check in Settings, then Customer events, that it shows Connected, then click Test to open the Shopify Pixel Helper. For an app pixel, use the Shopify Pixel Helper. To test the Thank you page, place a test order and check that the checkout_completed event fires. You can test only one pixel at a time.</p>
   <h3>Can a Shopify custom pixel do everything my old script did?</h3>
   <p>Not always. Custom pixels run in a sandbox, so they can't show buttons, banners or forms, and scripts that read the page directly may not work. Shopify doesn't support adding or using custom pixels, so check with the tracking service before you rely on one.</p>
   <h3>Do I still need to remove checkout.liquid from my theme?</h3>
-  <p>It no longer runs on the Thank you and Order status pages, so it can't break anything there. Shopify says stores that still use it for those pages must upgrade. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run.</p>
+  <p>It no longer runs on the Thank you and Order status pages, so leaving it doesn't break anything. Anything it did there now has to come from pixels or app blocks. Removing a leftover file keeps your theme tidy, and a copy of it is a useful record of what tracking you used to run.</p>
 
   <div class="answer">
     <p><strong>To find what's left in your theme:</strong> <a href="https://apps.shopify.com/ghost-code?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-additional-scripts&amp;utm_content=bottom">install GhostCode from the Shopify App Store</a>. It finds code left behind by removed apps and never changes your live theme. Free and paid plans available.</p>

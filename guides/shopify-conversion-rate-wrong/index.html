@@ -47,7 +47,7 @@
           {
             "@type": "Question",
             "name": "Does Shopify remove bots from conversion rate?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward, it is designed to be conservative, and some places such as the Home page and Live View show sessions without the filter." }
+            "acceptedAnswer": { "@type": "Answer", "text": "In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward and is designed to be conservative. Some screens, such as the Home page and Live View, always leave identified bots out and don't let you change the filter." }
           },
           {
             "@type": "Question",
@@ -117,7 +117,7 @@
     <tr><td>Bot sessions</td><td>Sessions spike with no orders, often from one country, city or referrer</td><td>Switch the Human or bot session filter in your sessions report and compare</td></tr>
     <tr><td>Cookie banner and consent</td><td>Fewer sessions from regions where your banner is active, such as the EU and UK</td><td>Check your customer privacy settings for the regions where the banner shows</td></tr>
     <tr><td>Comparing with Google Analytics</td><td>Shopify and GA4 show different conversion rates for the same period</td><td>Expected. The two count sessions differently (see below)</td></tr>
-    <tr><td>Looking at an unfiltered screen</td><td>The Home page or Live View disagrees with your reports</td><td>Shopify says those show session data without the bot filter. Use your reports for conversion rate</td></tr>
+    <tr><td>Channel and campaign reports</td><td>One campaign looks like it converts poorly while overall sales hold up</td><td>Check the attribution model in your marketing reports, and how much of the campaign's traffic is bots</td></tr>
   </table>
   </div>
 
@@ -136,7 +136,7 @@
   <ul>
     <li>Bot classification only applies to sessions from October 7, 2025 onward. Older sessions can't be classified.</li>
     <li>Shopify says its classification is designed to be conservative, so some bots get counted as human.</li>
-    <li>Some screens, including the Home page and Live View, show session data without the filter.</li>
+    <li>Some screens, including the Home page and Live View, always leave identified bots out and don't let you change the filter. Use your reports when you want to compare human and bot sessions.</li>
   </ul>
   <p>Shopify's own example shows the size of the effect: 1,000 sessions and 35 checkouts is a 3.5% conversion rate, but if the human sessions convert at 4%, Shopify suggests treating 4% as your "true" rate. For the step-by-step check of a bot spike, see <a href="/guides/shopify-bot-traffic/">Shopify bot traffic: why sessions spiked and conversion rate dropped</a>. If the spike comes from Singapore, China, Ashburn or Council Bluffs, see <a href="/guides/shopify-bot-traffic-singapore-china/">bots or customers from those locations</a>.</p>
 
@@ -157,7 +157,7 @@
   <p><strong>What to do:</strong> pick one tool as your source for conversion rate and track its trend, rather than trying to make the two agree. If you use GA4 for ad decisions, check that its purchase events are still arriving after any checkout change.</p>
 
   <h2>5. Channel and campaign numbers</h2>
-  <p>Shopify credits a conversion to the customer's last session before the purchase. A customer who first clicked an ad and came back later on their own can show up as a direct visit. A campaign can look like it converts poorly when it's starting purchases that finish elsewhere, or when much of its traffic is bots.</p>
+  <p>Campaign numbers depend on the attribution model in your marketing reports. A campaign can look like it converts poorly when it starts purchases that finish later through another channel, or when much of its traffic is bots.</p>
 
   <h2>A quick check, in order</h2>
   <ol>
@@ -165,11 +165,11 @@
     <li><strong>Check the dates.</strong> Does the change line up with September 21 to 23, 2026? If so, treat late September as your new starting point.</li>
     <li><strong>Check the bot filter.</strong> In your sessions report, compare Human, Bot and all sessions for the period. A burst of bot sessions points to cause 2.</li>
     <li><strong>Check consent.</strong> Did you add or change a cookie banner around the time it moved?</li>
-    <li><strong>Check which screen you're on.</strong> Use reports, not the Home page or Live View, and don't compare across tools.</li>
+    <li><strong>Check which tool you're in.</strong> Use Shopify reports for conversion rate, and don't compare it across tools.</li>
   </ol>
 
   <h2>Where ClearSignal fits</h2>
-  <p>We make <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=middle">ClearSignal: Bot &amp; AI Traffic</a>, a Shopify app that measures bot and AI agent traffic on your store as a second opinion next to Shopify's own filtering. For this guide's question, it shows your store's conversion rate with bots taken out, and flags campaigns where a large share of the traffic is bots, so a campaign isn't judged on traffic that could never buy. It doesn't block traffic or change your Shopify reports. Free and paid plans available. See the <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=features">ClearSignal listing on the Shopify App Store</a> for features and plans.</p>
+  <p>We make <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=middle">ClearSignal: Bot &amp; AI Traffic</a>, a Shopify app that measures bot and AI agent traffic on your store as a second opinion next to Shopify's own filtering. For this guide's question, it shows your store's conversion rate with bots taken out. It can also flag campaigns where a large share of the traffic is bots, so a campaign isn't judged on traffic that could never buy. It doesn't block traffic or change your Shopify reports. Free and paid plans available. See the <a href="https://apps.shopify.com/bot-analytics-cleanup?utm_source=alpenglowsoftware&amp;utm_medium=guide&amp;utm_campaign=shopify-conversion-rate-wrong&amp;utm_content=features">ClearSignal listing on the Shopify App Store</a> for features and plans, including which plans show campaign breakdowns.</p>
 
   <h2>Common questions</h2>
   <h3>How does Shopify calculate conversion rate?</h3>
@@ -179,7 +179,7 @@
   <h3>Why is my Shopify conversion rate different from Google Analytics?</h3>
   <p>The two tools count differently. Shopify lists the reasons: page reloads and visitors are counted differently, session definitions differ, Google can only count visitors with JavaScript and cookies turned on, browser extensions can block Google Analytics, reporting time zones can differ, and the tracking mechanisms aren't the same.</p>
   <h3>Does Shopify remove bots from conversion rate?</h3>
-  <p>In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward, it is designed to be conservative, and some places such as the Home page and Live View show sessions without the filter.</p>
+  <p>In session reports, yes by default: the Human or bot session filter is set to Human. Bot classification only covers sessions from October 7, 2025 onward and is designed to be conservative. Some screens, such as the Home page and Live View, always leave identified bots out and don't let you change the filter.</p>
   <h3>Can a cookie banner change my conversion rate?</h3>
   <p>Yes. When a cookie banner is active in a region, Shopify collects data from visitors there only after they consent. Shopify says this shows up as lower session counts and changes in metrics that rely on sessions, including conversion rate.</p>
 
